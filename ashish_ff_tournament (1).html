@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101018">
+<title>ASHISH FF TOURNAMENT</title>
+<style>
+:root{--bg:#101018;--panel:#1b1b29;--muted:#a7a7b8;--gold:#ffbd32;--red:#ff4b42;--line:#343447}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#30202a 0,#101018 48%);color:#fff;font:15px system-ui,Arial,sans-serif}
+header{padding:22px 16px 16px;text-align:center;background:linear-gradient(120deg,#35151e,#171727);border-bottom:1px solid var(--line)}
+h1{margin:0;color:var(--gold);font-size:clamp(24px,6vw,36px);letter-spacing:1px}header p{margin:7px 0 0;color:#ddd}
+nav{display:flex;gap:7px;overflow:auto;padding:12px;position:sticky;top:0;background:#101018ed;z-index:2}
+nav button{white-space:nowrap}
+button,.btn{border:0;border-radius:10px;padding:11px 14px;background:var(--gold);color:#17121a;font-weight:750;cursor:pointer}
+nav button{background:#29293a;color:#eee}nav button.active{background:var(--gold);color:#17121a}
+main{max-width:850px;margin:auto;padding:12px}
+.panel{display:none;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px;margin:8px 0 16px}.panel.active{display:block}
+h2{margin:0 0 14px;color:var(--gold);font-size:21px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stat{background:#262638;border-radius:12px;padding:14px}.stat b{display:block;font-size:25px;color:var(--gold)}
+label{display:block;color:#ddd;margin:10px 0 5px}input,select{width:100%;padding:12px;border-radius:9px;border:1px solid #45455a;background:#11111a;color:#fff;font:inherit}
+form button{margin-top:13px;width:100%}.muted{color:var(--muted);font-size:13px}.item{padding:12px;background:#262638;border-radius:10px;margin:8px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}.item small{color:var(--muted)}.danger{background:#71343a;color:white}.secondary{background:#39394e;color:white}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line)}th{color:var(--gold)}
+.notice{padding:10px;background:#30291b;border:1px solid #69532b;border-radius:10px;color:#ffe3a0;margin:10px 0}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}
+</style>
+</head>
+<body>
+<header><h1>🏆 ASHISH FF TOURNAMENT</h1><p>Register • Manage Teams • Room Details • Leaderboard</p></header>
+<nav id="tabs">
+<button class="active" data-tab="home">Home</button><button data-tab="players">Players</button><button data-tab="teams">Teams</button><button data-tab="room">Room</button><button data-tab="scores">Points</button><button data-tab="leaderboard">Leaderboard</button>
+</nav>
+<main>
+<section id="home" class="panel active">
+<h2>Admin Dashboard</h2><div class="grid">
+<div class="stat"><b id="playerCount">0</b><span>Players</span></div><div class="stat"><b id="teamCount">0</b><span>Teams</span></div><div class="stat"><b id="matchCount">0</b><span>Scored teams</span></div>
+</div><div class="notice">यह शुरुआती tournament manager है। डेटा इसी browser/device में सेव होता है; Phone और Tablet के बीच अपने-आप sync नहीं होगा।</div>
+<h2 style="margin-top:20px">Tournament details</h2>
+<form id="eventForm"><label>Tournament name</label><input id="eventName" value="ASHISH FF SHOWDOWN"><div class="row"><div><label>Date</label><input id="eventDate" type="date"></div><div><label>Start time</label><input id="eventTime" type="time" value="18:00"></div></div><label>Mode</label><select id="eventMode"><option>Squad</option><option>Duo</option><option>Solo</option></select><label>Entry fee</label><input id="eventFee" value="FREE"><button>Save tournament details</button></form>
+</section>
+<section id="players" class="panel"><h2>Player Registration</h2>
+<form id="playerForm"><label>Player name</label><input id="pName" required placeholder="Player name"><label>Free Fire UID</label><input id="pUid" required placeholder="UID"><label>Team name (optional)</label><input id="pTeam" placeholder="Team name"><button>Register player</button></form><div id="playerList"></div></section>
+<section id="teams" class="panel"><h2>Team Management</h2><form id="teamForm"><label>Team name</label><input id="tName" required placeholder="Team name"><label>Captain name</label><input id="tCaptain" placeholder="Captain"><button>Create team</button></form><div id="teamList"></div></section>
+<section id="room" class="panel"><h2>Custom Room Details</h2><div class="notice">Room ID और Password केवल registered captains/players को निजी तौर पर भेजें।</div><form id="roomForm"><label>Room ID</label><input id="roomId" placeholder="Room ID"><label>Room password</label><input id="roomPass" placeholder="Password"><label>Map / Match note</label><input id="roomNote" placeholder="Map, round, rules"><button>Save room details</button></form><div id="roomView" class="item">अभी room details नहीं जोड़ी गईं।</div></section>
+<section id="scores" class="panel"><h2>Match Points</h2><form id="scoreForm"><label>Team</label><select id="scoreTeam"></select><div class="row"><div><label>Placement points</label><input id="placement" type="number" min="0" value="0"></div><div><label>Kills</label><input id="kills" type="number" min="0" value="0"></div></div><label>Points per kill</label><input id="perKill" type="number" min="0" value="2"><button>Save / Update score</button></form><p class="muted">Total = Placement points + (Kills × points per kill). एक Team का score दोबारा डालने पर पुराना score update होगा।</p><div id="scoreList"></div></section>
+<section id="leaderboard" class="panel"><h2>🏆 Live Leaderboard</h2><div id="board"></div></section>
+</main><footer>ASHISH FF TOURNAMENT • Tournament admin tool</footer>
+<script>
+const $=id=>document.getElementById(id);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+let players=load('aff_players',[]),teams=load('aff_teams',[]),scores=load('aff_scores',{}),room=load('aff_room',null);
+function save(){localStorage.setItem('aff_players',JSON.stringify(players));localStorage.setItem('aff_teams',JSON.stringify(teams));localStorage.setItem('aff_scores',JSON.stringify(scores));localStorage.setItem('aff_room',JSON.stringify(room));render()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active');render()});
+$('eventForm').onsubmit=e=>{e.preventDefault();localStorage.setItem('aff_event',JSON.stringify({name:$('eventName').value,date:$('eventDate').value,time:$('eventTime').value,mode:$('eventMode').value,fee:$('eventFee').value}));alert('Tournament details saved')};
+$('playerForm').onsubmit=e=>{e.preventDefault();players.push({id:Date.now(),name:$('pName').value.trim(),uid:$('pUid').value.trim(),team:$('pTeam').value.trim()});e.target.reset();save()};
+$('teamForm').onsubmit=e=>{e.preventDefault();teams.push({id:Date.now(),name:$('tName').value.trim(),captain:$('tCaptain').value.trim()});e.target.reset();save()};
+$('roomForm').onsubmit=e=>{e.preventDefault();room={id:$('roomId').value,pass:$('roomPass').value,note:$('roomNote').value};save();alert('Room details saved on this device')};
+$('scoreForm').onsubmit=e=>{e.preventDefault();let id=$('scoreTeam').value;if(!id)return alert('पहले Team बनाएं');let p=+ $('placement').value,k=+$('kills').value,pk=+$('perKill').value;scores[id]={placement:p,kills:k,total:p+k*pk};save()};
+function render(){
+$('playerCount').textContent=players.length;$('teamCount').textContent=teams.length;$('matchCount').textContent=Object.keys(scores).length;
+$('playerList').innerHTML=players.map((p,i)=>`<div class="item"><span><b>${esc(p.name)}</b><br><small>UID: ${esc(p.uid)} • ${esc(p.team)}</small></span><button class="danger" onclick="delPlayer(${i})">Delete</button></div>`).join('')||'<p class="muted">अभी कोई player नहीं।</p>';
+$('teamList').innerHTML=teams.map((t,i)=>`<div class="item"><span><b>${esc(t.name)}</b><br><small>Captain: ${esc(t.captain)}</small></span><button class="danger" onclick="delTeam('${t.id}')">Delete</button></div>`).join('')||'<p class="muted">अभी कोई Team नहीं।</p>';
+$('scoreTeam').innerHTML=teams.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');
+$('scoreList').innerHTML=teams.filter(t=>scores[t.id]).map(t=>`<div class="item"><span>${esc(t.name)}<br><small>${scores[t.id].kills} kills • ${scores[t.id].placement} placement</small></span><b>${scores[t.id].total} pts</b></div>`).join('');
+let sorted=teams.map(t=>({...t,...(scores[t.id]||{total:0,kills:0,placement:0})})).sort((a,b)=>b.total-a.total);
+$('board').innerHTML=sorted.length?`<table><thead><tr><th>Rank</th><th>Team</th><th>Kills</th><th>Points</th></tr></thead><tbody>${sorted.map((t,i)=>`<tr><td>${i+1}</td><td>${esc(t.name)}</td><td>${t.kills}</td><td><b>${t.total}</b></td></tr>`).join('')}</tbody></table>`:'<p class="muted">Teams और points जोड़ने पर leaderboard दिखेगा।';
+$('roomView').innerHTML=room?`<span><b>Room ID:</b> ${esc(room.id)}<br><b>Password:</b> ${esc(room.pass)}<br><small>${esc(room.note)}</small></span><button class="secondary" onclick="copyRoom()">Copy</button>`:'अभी room details नहीं जोड़ी गईं।';
+}
+function delPlayer(i){if(confirm('इस player को हटाएं?')){players.splice(i,1);save()}}
+function delTeam(id){if(confirm('इस team और उसका score हटाएं?')){teams=teams.filter(t=>String(t.id)!==String(id));delete scores[id];save()}}
+function copyRoom(){navigator.clipboard?.writeText(`Room ID: ${room.id}\nPassword: ${room.pass}`).then(()=>alert('Copied')).catch(()=>alert('Copy उपलब्ध नहीं; details manually copy करें'))}
+let ev=load('aff_event',null);if(ev){$('eventName').value=ev.name;$('eventDate').value=ev.date;$('eventTime').value=ev.time;$('eventMode').value=ev.mode;$('eventFee').value=ev.fee}
+render();
+</script></body></html>
