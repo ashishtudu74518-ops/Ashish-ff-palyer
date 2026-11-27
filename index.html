@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101018">
+<meta name="description" content="ASHISH FF Tournament Player Portal">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>ASHISH FF Player App</title>
+<style>
+:root{--bg:#101018;--panel:#1d1d2b;--muted:#b7b7c8;--gold:#ffbd32;--line:#38384c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#30202a 0,#101018 52%);color:#fff;font:15px system-ui,Arial,sans-serif}
+header{padding:26px 18px 20px;text-align:center;background:linear-gradient(135deg,#242039,#45252d);border-bottom:1px solid var(--line)}
+.logo{font-size:12px;letter-spacing:3px;color:var(--gold);font-weight:800}h1{font-size:27px;margin:8px 0 4px}header p{color:#ddd;margin:0}
+main{max-width:650px;margin:auto;padding:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px;margin:13px 0;box-shadow:0 8px 25px #0003}
+h2{font-size:18px;margin:0 0 13px;color:var(--gold)}.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#29283a;padding:13px;border-radius:12px}.stat b{display:block;font-size:16px;margin-top:4px}
+label{display:block;margin:12px 0 6px;color:#e8e8f0;font-size:13px}input,select{width:100%;padding:13px;border-radius:10px;border:1px solid var(--line);background:#12121c;color:#fff;font:inherit}
+button{border:0;border-radius:11px;padding:13px 16px;background:var(--gold);color:#17131a;font-weight:800;font-size:15px;width:100%;margin-top:14px}
+button.secondary{background:#333348;color:#fff}.notice{background:#29283a;border-left:3px solid var(--gold);padding:11px;border-radius:8px;color:#ddd;font-size:13px;line-height:1.5}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+#installBtn{display:none;margin:0 0 14px;background:#37c987;color:#081810}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">OFFICIAL PLAYER PORTAL</div>
+ <h1>🔥 ASHISH FF TOURNAMENT</h1>
+ <p>Register • Compete • Win</p>
+</header>
+<main>
+ <button id="installBtn">⬇️ Install Player App</button>
+ <section class="card">
+  <h2>🏆 Tournament Details</h2>
+  <div class="stats">
+   <div class="stat"><span class="muted">Game</span><b>Free Fire</b></div>
+   <div class="stat"><span class="muted">Mode</span><b>To be announced</b></div>
+   <div class="stat"><span class="muted">Entry Fee</span><b>To be announced</b></div>
+   <div class="stat"><span class="muted">Match Date</span><b>To be announced</b></div>
+  </div>
+  <p class="muted" style="margin-bottom:0">Final date, mode, rules aur prize details organizer se confirm karein.</p>
+ </section>
+ <section class="card">
+  <h2>📝 Player Registration</h2>
+  <form id="regForm">
+   <label>Free Fire UID *</label><input id="uid" required inputmode="numeric" placeholder="Apna UID likho">
+   <label>In-game Name (IGN) *</label><input id="ign" required maxlength="30" placeholder="Game wala naam">
+   <label>WhatsApp Number *</label><input id="phone" required inputmode="tel" placeholder="10 digit mobile number">
+   <label>Team Name</label><input id="team" maxlength="30" placeholder="Team ka naam (solo ho to blank)">
+   <label>Game Mode</label><select id="mode"><option>Solo</option><option>Duo</option><option>Squad</option></select>
+   <button type="submit">Registration Details Ready Karo</button>
+  </form>
+  <div id="result" hidden>
+   <p class="notice">Registration details ready hain. Share button dabakar organizer ko bhejo. Registration tabhi confirm hogi jab organizer confirm karega.</p>
+   <button id="shareBtn">📲 Share Registration</button>
+   <button class="secondary" id="copyBtn">Copy Registration Details</button>
+  </div>
+ </section>
+ <section class="card">
+  <h2>📢 Important Updates</h2>
+  <div class="row"><span>Room ID & Password</span><b>Not announced</b></div>
+  <div class="row"><span>Match Schedule</span><b>Not announced</b></div>
+  <div class="row"><span>Leaderboard</span><b>Will be shared by organizer</b></div>
+ </section>
+ <section class="card">
+  <h2>⚠️ Player Notice</h2>
+  <p class="muted">Apna sahi UID aur contact number dein. Kisi ko OTP, password ya account login details kabhi na dein. Is page par payment collect nahi hoti. Entry fee ya prize details organizer se verify karein.</p>
+  <p class="notice">Live registration list, room details aur leaderboard ke liye ise Admin App se online connect karna zaroori hai.</p>
+ </section>
+</main>
+<footer>ASHISH FF TOURNAMENT • Player Portal</footer>
+<script>
+let registrationText = "";
+const form = document.getElementById('regForm');
+form.addEventListener('submit', e => {
+ e.preventDefault();
+ const uid=document.getElementById('uid').value.trim(), ign=document.getElementById('ign').value.trim(), phone=document.getElementById('phone').value.trim();
+ if(!uid || !ign || !phone){alert('Required details bharo.');return;}
+ registrationText = `ASHISH FF TOURNAMENT - PLAYER REGISTRATION\nUID: ${uid}\nIGN: ${ign}\nWhatsApp: ${phone}\nTeam: ${document.getElementById('team').value.trim() || 'Not provided'}\nMode: ${document.getElementById('mode').value}\nPlease confirm my registration.`;
+ document.getElementById('result').hidden=false;
+});
+document.getElementById('shareBtn').addEventListener('click', async()=>{
+ try{if(navigator.share) await navigator.share({title:'ASHISH FF Tournament Registration',text:registrationText});else{await navigator.clipboard.writeText(registrationText);alert('Details copy ho gayi. WhatsApp par paste kar do.');}}catch(err){}
+});
+document.getElementById('copyBtn').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(registrationText);alert('Registration details copy ho gayi.');}catch(e){alert(registrationText);}
+});
+let installPrompt;
+const installBtn=document.getElementById('installBtn');
+window.addEventListener('beforeinstallprompt', e=>{e.preventDefault();installPrompt=e;installBtn.style.display='block';});
+installBtn.addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installBtn.style.display='none';});
+window.addEventListener('appinstalled',()=>{installBtn.style.display='none';});
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body>
+</html>

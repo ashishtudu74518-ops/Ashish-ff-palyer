@@ -1,0 +1,13 @@
+{
+  "name": "ASHISH FF Tournament Player App",
+  "short_name": "ASHISH FF",
+  "description": "Player registration portal for ASHISH FF Tournament",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101018",
+  "theme_color": "#101018",
+  "icons": [
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
